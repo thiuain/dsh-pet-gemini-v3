@@ -40,6 +40,9 @@ dsh plugin --profile web add github:thiuain/dsh-pet-gemini-v3
 
 桌面端将 `--profile web` 改为 `--profile desktop`。安装后**重启 DSH** 生效。
 
+> - 若使用 npm 安装发布未满 24 小时的版本，请在命令末尾显式指定版本号（如 `dsh plugin --profile web add dsh-pet-gemini-v3@3.0.0`），避免 pnpm 跳过 24 小时内新发布的版本；也可从 GitHub Releases 下载 `.tgz` 进行本地离线安装。
+> - **跨平台格式说明**：本包内置 `640×360` VP9-Alpha `.webm` 透明动画，原生支持 Windows / Linux 与 Chromium / Electron；macOS Safari/WebKit 如需 HEVC `.mov` 可按上游 `dsh-pet` 指南另行转码。
+
 ### 方式二：手动放入 `pet/` 目录
 
 下载仓库或 Release 压缩包，将 `pet/` 内的以下全部内容复制到 `$DSH_HOME/dsh-pet/pet/` 后刷新页面或重启 DSH：
@@ -54,8 +57,8 @@ dsh plugin --profile web add github:thiuain/dsh-pet-gemini-v3
 在 DeepSeek Harness Web 界面中与 `DeepSeek` 大肥鱼及 `GPT` 同屏运行的效果：
 
 <p>
-  <img src="screenshots/running-1.png" width="380" alt="Gemini 桌宠右键无尾标动作菜单实拍" title="Gemini 桌宠右键无尾标动作菜单实拍">
-  <img src="screenshots/running-2.png" width="380" alt="Gemini 桌宠四大随机分类菜单实拍" title="Gemini 桌宠四大随机分类菜单实拍">
+  <img src="screenshots/running-1.png" width="380" alt="Gemini 与 DeepSeek 大肥鱼、GPT 三宠同屏亮相" title="Gemini 与 DeepSeek 大肥鱼、GPT 三宠同屏亮相">
+  <img src="screenshots/running-2.png" width="380" alt="Gemini 桌宠露脸与「玩耍」无尾标菜单实拍" title="Gemini 桌宠露脸与「玩耍」无尾标菜单实拍">
 </p>
 
 ---
@@ -183,7 +186,7 @@ dsh plugin --profile web add github:thiuain/dsh-pet-gemini-v3
   <img src="preview/gongzuo-gongbei-baocuo.gif" width="160" alt="工作-弓背哈气报错" title="工作-弓背哈气报错">
 </p>
 
-**睡觉**（右键「睡觉」或鼠标停上去按 `S`；睡着时点一下叫醒）
+**睡觉**（右键「睡觉」或鼠标停上去按 `Z`；睡着时点一下叫醒）
 
 <p>
   <img src="preview/shuijiao-kaishi.gif" width="160" alt="睡觉-开始" title="睡觉-开始">
@@ -197,6 +200,7 @@ dsh plugin --profile web add github:thiuain/dsh-pet-gemini-v3
   <img src="preview/xitong-yuanqi-bengchu.gif" width="160" alt="系统-元气蹦出" title="系统-元气蹦出">
   <img src="preview/xitong-huishou-baibai.gif" width="160" alt="系统-挥手拜拜" title="系统-挥手拜拜">
 </p>
+
 > 注：动画为透明背景；GIF 预览中透明部分显示为页面底色，实际 `.webm` 播放为真透明。
 
 ---
