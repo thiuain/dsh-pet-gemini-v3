@@ -1,16 +1,16 @@
 # dsh-pet-gemini-v3 🐾
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-v3.0.0-7c3aed">
+  <img alt="version" src="https://img.shields.io/badge/version-v3.0.1-7c3aed">
   <img alt="animations" src="https://img.shields.io/badge/animations-69%20VP9--Alpha-ec4899">
   <img alt="code license" src="https://img.shields.io/badge/code-MIT-blue">
   <img alt="asset license" src="https://img.shields.io/badge/assets-CC%20BY--NC--SA%204.0-orange">
   <a href="https://github.com/PC2005-cloud/dsh-pet"><img alt="powered by dsh-pet" src="https://img.shields.io/badge/for-PC2005--cloud%2Fdsh--pet-4C8DF6"></a>
 </p>
 
-基于 [**`PC2005-cloud/dsh-pet`**](https://github.com/PC2005-cloud/dsh-pet) 的 **`Gemini`（1.8 头身紫发异色瞳猫娘）桌面宠物扩展包——v3 精修完整版（69 组透明动画）**。
+基于 [**`PC2005-cloud/dsh-pet`**](https://github.com/PC2005-cloud/dsh-pet) 的 **`Gemini`（1.8 头身紫发异色瞳猫娘）桌面宠物扩展包——v3 精修极简版（69 组透明动画）**，由 **`thiuain`** 独立制作与维护。
 
-设计上刻意去掉早期重光效与“盯着屏幕营业”的挂件感，把动作重心收回她自己的桌面小沙盒世界（小动作、玩耍、吃什么、时节、3 条碎碎念、3 种步态、6 档工作状态与 3 段睡眠接力），默认落位屏幕右下角，可与官方 `DeepSeek` 大肥鱼及多只桌宠同屏共存。
+设计上刻意淡化早期重光效与“盯着屏幕营业”的挂件感，主打极简低特效风格，把动作重心收回她自己的桌面小沙盒世界（小动作、玩耍、吃什么、时节、3 条碎碎念、3 种步态、6 档工作状态与 3 段睡眠接力），默认落位屏幕右下角，可与官方 `DeepSeek` 大肥鱼及多只桌宠同屏共存。
 
 ---
 
@@ -18,7 +18,8 @@
 
 | 版本 | 状态 | 核心改动 |
 | --- | --- | --- |
-| **`v3.0.0`（当前）** | ✅ 精修完整版 | 清除全部残留 AI 光雾粒子，补齐至 **69 组**极简动画，全面去除动画菜单数字尾标，重写不谄媚的沙盒原住民台词并把日常随机池与点按回应拆分 |
+| **`v3.0.1`（当前）** | ✅ 极简完整版 | 升级双轨许可反向排除声明（代码 MIT 严格排除素材目录）与英中双语素材协议；重写同步器保护用户自定义配置及自备动画不被覆盖/误删；新增 `screenshots.json` 并校准包版本兼容性声明 |
+| `v3.0.0` | 已归档 | 大幅弱化早期光雾粒子，扩充至 **69 组**极简低特效动画，全面去除动画菜单数字尾标，重写沙盒原住民台词并把日常随机池与点按回应拆分（其中 `小动作-被吓一跳小炸毛` 在小动作与点击池共用） |
 | `v2.0` | 已迭代 | 扩充四大随机动作池（小动作/玩耍/吃什么/时节），剔除部分高光特效 |
 | `v1.0` | 已迭代 | 对齐官方 `dsh-pet` 1.8 头身比例与空间地平线锚点 |
 
@@ -40,8 +41,9 @@ dsh plugin --profile web add github:thiuain/dsh-pet-gemini-v3
 
 桌面端将 `--profile web` 改为 `--profile desktop`。安装后**重启 DSH** 生效。
 
-> - 若使用 npm 安装发布未满 24 小时的版本，请在命令末尾显式指定版本号（如 `dsh plugin --profile web add dsh-pet-gemini-v3@3.0.0`），避免 pnpm 跳过 24 小时内新发布的版本；也可从 GitHub Releases 下载 `.tgz` 进行本地离线安装。
-> - **跨平台格式说明**：本包内置 `640×360` VP9-Alpha `.webm` 透明动画，原生支持 Windows / Linux 与 Chromium / Electron；macOS Safari/WebKit 如需 HEVC `.mov` 可按上游 `dsh-pet` 指南另行转码。
+> - 若使用 npm 安装发布未满 24 小时的版本，请在命令末尾显式指定版本号（如 `dsh plugin --profile web add dsh-pet-gemini-v3@3.0.1`），避免 pnpm 跳过 24 小时内新发布的版本；也可从 [GitHub Releases](https://github.com/thiuain/dsh-pet-gemini-v3/releases/latest) 下载 `.tgz` 进行本地安装。
+> - **升级安全保护**：插件同步器仅管理本包释放的 `.webm` / `.mov` 文件，不会删除用户自制动画，也不会覆盖用户已修改过的 `gemini-config.jsonc`（检测到自定义修改时会将新版默认配置另存为 `gemini-config.default.jsonc`）。
+> - **跨平台格式说明**：本包内置 `640×360` VP9-Alpha `.webm` 透明动画，原生支持 Windows / Linux 与 Chromium / Electron；macOS Safari/WebKit 如需 HEVC `.mov` 可按上游 `dsh-pet` 指南另行转码放入 `gemini-animation/mov/`。
 
 ### 方式二：手动放入 `pet/` 目录
 
@@ -207,9 +209,7 @@ dsh plugin --profile web add github:thiuain/dsh-pet-gemini-v3
 
 ## 许可、署名与免责
 
-- **脚本与插件代码许可**：[MIT License](LICENSE)
-- **动画与图像素材许可**：[CC BY-NC-SA 4.0](LICENSE-ASSETS)（署名 · **严格禁止商用** · 相同方式共享）
-- **上游致谢（必须保留）**：桌宠运行引擎与规范源自 [**`PC2005-cloud/dsh-pet`**](https://github.com/PC2005-cloud/dsh-pet)（代码 MIT）；本包未夹带上游任何大肥鱼角色素材或表情包
-- **形象出处与设定参考**：原始角色设计源自 B 站 [@ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597)，设定板参考 [`lmy414/ai-chan-sheets`](https://github.com/lmy414/ai-chan-sheets)；详尽记录见 [ATTRIBUTIONS.md](ATTRIBUTIONS.md)
-- **商标免责**：`Gemini` 商标归 Google LLC 所有；本项目为独立非官方非商业粉丝二创作品
-- **下架联系**：若原作者或权利方认为有内容不妥，请提 Issue，我们将第一时间移除
+- **双轨许可与反向排除（重要）**：详见 [**`LICENSING.md`**](LICENSING.md)。根目录 [`LICENSE`](LICENSE)（MIT）**仅适用于** `index.js` 等同步代码与配置文件，**明确排除** `pet/`、`preview/`、`assets/`、`screenshots/` 下的所有视觉、音频与角色文案资产。
+- **动画与图像素材许可**：[**`LICENSE-ASSETS`**](LICENSE-ASSETS)（**CC BY-NC-SA 4.0** · 署名 `thiuain` · **严格禁止商用** · 相同方式共享，涵盖上述四目录内包括但不限于 `.webm` / `.mov` / `.gif` / `.png` / `.webp` / `.jpg` / `.mp3` / `.wav` / `.ogg` 与角色台词配置）。
+- **作者与归属说明**：本包 Q 版动画制作、配置台词与插件代码由 **`thiuain`** 独立制作与维护；前置桌宠引擎致谢 [**`PC2005-cloud/dsh-pet`**](https://github.com/PC2005-cloud/dsh-pet)（代码 MIT，未夹带上游大肥鱼素材），详尽声明见 [**`ATTRIBUTIONS.md`**](ATTRIBUTIONS.md)。
+- **商标与粉丝二创免责**：`Gemini` 商标归 Google LLC 所有；本作品为非官方非商业粉丝二创。若任何原作者或权利方认为有内容不妥，请提 Issue，我们将第一时间配合处理或移除。
